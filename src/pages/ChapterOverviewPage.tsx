@@ -5,12 +5,14 @@ const Ch1Overview = React.lazy(() => import('@/chapters/ch1-core'));
 const Ch2Overview = React.lazy(() => import('@/chapters/ch2-control-plane'));
 const Ch3Overview = React.lazy(() => import('@/chapters/ch3-node'));
 const Ch4Overview = React.lazy(() => import('@/chapters/ch4-workloads'));
+const Ch5Overview = React.lazy(() => import('@/chapters/ch5-networking'));
 
 const overviewMap: Record<string, React.LazyExoticComponent<React.ComponentType>> = {
   '1': Ch1Overview,
   '2': Ch2Overview,
   '3': Ch3Overview,
   '4': Ch4Overview,
+  '5': Ch5Overview,
 };
 
 function LazyFallback() {

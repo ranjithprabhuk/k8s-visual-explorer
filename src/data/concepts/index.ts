@@ -3,12 +3,14 @@ import { ch1Concepts } from './ch1-core';
 import { ch2Concepts } from './ch2-control-plane';
 import { ch3Concepts } from './ch3-node';
 import { ch4Concepts } from './ch4-workloads';
+import { ch5Concepts } from './ch5-networking';
 
 export const allConcepts: Concept[] = [
   ...ch1Concepts,
   ...ch2Concepts,
   ...ch3Concepts,
   ...ch4Concepts,
+  ...ch5Concepts,
 ];
 
 export function getConceptById(id: string): Concept | undefined {

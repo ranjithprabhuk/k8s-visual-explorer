@@ -7,12 +7,14 @@ import { ch1Animations } from '@/chapters/ch1-core/animations';
 import { ch2Animations } from '@/chapters/ch2-control-plane/animations';
 import { ch3Animations } from '@/chapters/ch3-node/animations';
 import { ch4Animations } from '@/chapters/ch4-workloads/animations';
+import { ch5Animations } from '@/chapters/ch5-networking/animations';
 
 const animationMap: Record<string, Record<string, ComponentType>> = {
   '1': ch1Animations,
   '2': ch2Animations,
   '3': ch3Animations,
   '4': ch4Animations,
+  '5': ch5Animations,
 };
 
 export default function ConceptPage() {
