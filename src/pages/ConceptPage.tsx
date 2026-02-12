@@ -1,7 +1,13 @@
 import { useParams, useNavigate } from 'react-router-dom';
+import type { ComponentType } from 'react';
 import { getConceptById } from '@/data/concepts';
 import { chapters } from '@/data/chapters';
 import { ConceptView } from '@/components/concept/ConceptView';
+import { ch1Animations } from '@/chapters/ch1-core/animations';
+
+const animationMap: Record<string, Record<string, ComponentType>> = {
+  '1': ch1Animations,
+};
 
 export default function ConceptPage() {
   const { conceptId, chapterId } = useParams();
@@ -34,6 +40,9 @@ export default function ConceptPage() {
   const previousConcept = previousId ? getConceptById(previousId) : undefined;
   const nextConcept = nextId ? getConceptById(nextId) : undefined;
 
+  const chapterAnims = chapterId ? animationMap[chapterId] : undefined;
+  const AnimComponent = chapterAnims?.[concept.id];
+
   return (
     <ConceptView
       concept={concept}
@@ -49,6 +58,7 @@ export default function ConceptPage() {
       }
       previousLabel={previousConcept?.name}
       nextLabel={nextConcept?.name}
+      animationSlot={AnimComponent ? <AnimComponent /> : undefined}
     />
   );
 }
