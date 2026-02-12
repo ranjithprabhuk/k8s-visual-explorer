@@ -4,9 +4,13 @@ import { getConceptById } from '@/data/concepts';
 import { chapters } from '@/data/chapters';
 import { ConceptView } from '@/components/concept/ConceptView';
 import { ch1Animations } from '@/chapters/ch1-core/animations';
+import { ch2Animations } from '@/chapters/ch2-control-plane/animations';
+import { ch3Animations } from '@/chapters/ch3-node/animations';
 
 const animationMap: Record<string, Record<string, ComponentType>> = {
   '1': ch1Animations,
+  '2': ch2Animations,
+  '3': ch3Animations,
 };
 
 export default function ConceptPage() {
