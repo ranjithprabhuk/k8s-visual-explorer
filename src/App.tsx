@@ -1,11 +1,7 @@
+import { AppRouter } from '@/routes';
+
 function App() {
-  return (
-    <div className="min-h-screen flex items-center justify-center">
-      <h1 className="text-4xl font-bold text-k8s-blue">
-        K8s Visual Explorer
-      </h1>
-    </div>
-  );
+  return <AppRouter />;
 }
 
 export default App;
