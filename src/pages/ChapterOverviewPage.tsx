@@ -1,0 +1,44 @@
+import React, { Suspense } from 'react';
+import { useParams } from 'react-router-dom';
+
+const Ch1Overview = React.lazy(() => import('@/chapters/ch1-core'));
+const Ch2Overview = React.lazy(() => import('@/chapters/ch2-control-plane'));
+const Ch3Overview = React.lazy(() => import('@/chapters/ch3-node'));
+
+const overviewMap: Record<string, React.LazyExoticComponent<React.ComponentType>> = {
+  '1': Ch1Overview,
+  '2': Ch2Overview,
+  '3': Ch3Overview,
+};
+
+function LazyFallback() {
+  return (
+    <div className="flex items-center justify-center h-64">
+      <div className="animate-pulse text-harbor-muted">Loading...</div>
+    </div>
+  );
+}
+
+export default function ChapterOverviewPage() {
+  const { chapterId } = useParams();
+  const Overview = chapterId ? overviewMap[chapterId] : undefined;
+
+  if (!Overview) {
+    return (
+      <div className="glass-panel p-6 text-center">
+        <h2 className="text-lg font-bold text-harbor-muted mb-2">
+          Coming Soon
+        </h2>
+        <p className="text-harbor-muted text-sm">
+          This chapter is under construction. Check back later!
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <Suspense fallback={<LazyFallback />}>
+      <Overview />
+    </Suspense>
+  );
+}

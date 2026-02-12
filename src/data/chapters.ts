@@ -31,7 +31,14 @@ export const chapters: Chapter[] = [
       'The control plane components that manage the entire cluster.',
     color: '#8B5CF6',
     icon: 'Building2',
-    conceptIds: [],
+    conceptIds: [
+      'api-server',
+      'etcd',
+      'scheduler',
+      'controller-manager',
+      'cloud-controller',
+      'reconciliation',
+    ],
     scene: 'city-hall',
   },
   {
@@ -42,7 +49,15 @@ export const chapters: Chapter[] = [
     description: 'Node-level components that run on every machine.',
     color: '#F59E0B',
     icon: 'Anchor',
-    conceptIds: [],
+    conceptIds: [
+      'kubelet',
+      'kube-proxy',
+      'container-runtime',
+      'cri',
+      'node-status',
+      'heartbeat',
+      'static-pods',
+    ],
     scene: 'docks',
   },
   {

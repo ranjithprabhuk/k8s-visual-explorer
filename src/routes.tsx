@@ -8,7 +8,9 @@ import NotFoundPage from '@/pages/NotFoundPage';
 
 const ChapterPage = React.lazy(() => import('@/pages/ChapterPage'));
 const ConceptPage = React.lazy(() => import('@/pages/ConceptPage'));
-const Ch1Overview = React.lazy(() => import('@/chapters/ch1-core'));
+const ChapterOverviewPage = React.lazy(
+  () => import('@/pages/ChapterOverviewPage')
+);
 
 function LazyFallback() {
   return (
@@ -39,7 +41,7 @@ const router = createHashRouter([
             index: true,
             element: (
               <Suspense fallback={<LazyFallback />}>
-                <Ch1Overview />
+                <ChapterOverviewPage />
               </Suspense>
             ),
           },
