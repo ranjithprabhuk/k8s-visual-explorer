@@ -1,6 +1,38 @@
 import { NavLink, useParams } from 'react-router-dom';
 import { chapters } from '@/data/chapters';
 import { useProgressStore } from '@/store/useProgressStore';
+import {
+  Globe,
+  Building2,
+  Anchor,
+  Ship,
+  Network,
+  HardDrive,
+  Shield,
+  TrendingUp,
+  CalendarCheck,
+  Eye,
+  Puzzle,
+  Wrench,
+  Globe2,
+} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+
+const iconMap: Record<string, LucideIcon> = {
+  Globe,
+  Building2,
+  Anchor,
+  Ship,
+  Network,
+  HardDrive,
+  Shield,
+  TrendingUp,
+  CalendarCheck,
+  Eye,
+  Puzzle,
+  Wrench,
+  Globe2,
+};
 
 export function Sidebar() {
   const { chapterId } = useParams();
@@ -14,11 +46,13 @@ export function Sidebar() {
             completedConcepts.includes(c)
           ).length;
           const isActive = chapterId === String(ch.id);
+          const Icon = iconMap[ch.icon];
 
           return (
             <NavLink
               key={ch.id}
               to={`/chapter/${ch.id}`}
+              title={`${ch.title} — ${ch.subtitle}`}
               className={() =>
                 `flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors ${
                   isActive
@@ -28,14 +62,18 @@ export function Sidebar() {
               }
             >
               <span
-                className="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold text-white shrink-0"
+                className="w-6 h-6 rounded-md flex items-center justify-center shrink-0"
                 style={{ backgroundColor: ch.color }}
               >
-                {ch.id}
+                {Icon ? (
+                  <Icon size={14} className="text-white" />
+                ) : (
+                  <span className="text-xs font-bold text-white">{ch.id}</span>
+                )}
               </span>
-              <span className="truncate flex-1">{ch.title}</span>
+              <span className="truncate flex-1">{ch.subtitle}</span>
               {ch.conceptIds.length > 0 && (
-                <span className="text-xs text-harbor-muted">
+                <span className="text-xs text-harbor-muted shrink-0">
                   {completed}/{ch.conceptIds.length}
                 </span>
               )}
