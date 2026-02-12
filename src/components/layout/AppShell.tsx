@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom';
 import { TopNav } from './TopNav';
 import { Sidebar } from './Sidebar';
+import { SearchOverlay } from '@/components/ui/SearchOverlay';
 import { useNavigationStore } from '@/store/useNavigationStore';
 
 export function AppShell() {
@@ -15,6 +16,7 @@ export function AppShell() {
           <Outlet />
         </main>
       </div>
+      <SearchOverlay />
     </div>
   );
 }
