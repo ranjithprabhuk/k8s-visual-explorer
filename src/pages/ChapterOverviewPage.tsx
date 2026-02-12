@@ -10,6 +10,8 @@ const Ch6Overview = React.lazy(() => import('@/chapters/ch6-storage'));
 const Ch7Overview = React.lazy(() => import('@/chapters/ch7-security'));
 const Ch8Overview = React.lazy(() => import('@/chapters/ch8-scaling'));
 const Ch9Overview = React.lazy(() => import('@/chapters/ch9-scheduling'));
+const Ch10Overview = React.lazy(() => import('@/chapters/ch10-observability'));
+const Ch11Overview = React.lazy(() => import('@/chapters/ch11-extensions'));
 
 const overviewMap: Record<string, React.LazyExoticComponent<React.ComponentType>> = {
   '1': Ch1Overview,
@@ -21,6 +23,8 @@ const overviewMap: Record<string, React.LazyExoticComponent<React.ComponentType>
   '7': Ch7Overview,
   '8': Ch8Overview,
   '9': Ch9Overview,
+  '10': Ch10Overview,
+  '11': Ch11Overview,
 };
 
 function LazyFallback() {
