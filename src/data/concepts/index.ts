@@ -10,6 +10,8 @@ import { ch8Concepts } from './ch8-scaling';
 import { ch9Concepts } from './ch9-scheduling';
 import { ch10Concepts } from './ch10-observability';
 import { ch11Concepts } from './ch11-extensions';
+import { ch12Concepts } from './ch12-ecosystem';
+import { ch13Concepts } from './ch13-multicluster';
 
 export const allConcepts: Concept[] = [
   ...ch1Concepts,
@@ -23,6 +25,8 @@ export const allConcepts: Concept[] = [
   ...ch9Concepts,
   ...ch10Concepts,
   ...ch11Concepts,
+  ...ch12Concepts,
+  ...ch13Concepts,
 ];
 
 export function getConceptById(id: string): Concept | undefined {

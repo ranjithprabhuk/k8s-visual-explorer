@@ -14,6 +14,8 @@ import { ch8Animations } from '@/chapters/ch8-scaling/animations';
 import { ch9Animations } from '@/chapters/ch9-scheduling/animations';
 import { ch10Animations } from '@/chapters/ch10-observability/animations';
 import { ch11Animations } from '@/chapters/ch11-extensions/animations';
+import { ch12Animations } from '@/chapters/ch12-ecosystem/animations';
+import { ch13Animations } from '@/chapters/ch13-multicluster/animations';
 
 const animationMap: Record<string, Record<string, ComponentType>> = {
   '1': ch1Animations,
@@ -27,6 +29,8 @@ const animationMap: Record<string, Record<string, ComponentType>> = {
   '9': ch9Animations,
   '10': ch10Animations,
   '11': ch11Animations,
+  '12': ch12Animations,
+  '13': ch13Animations,
 };
 
 export default function ConceptPage() {

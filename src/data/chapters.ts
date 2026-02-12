@@ -236,7 +236,15 @@ export const chapters: Chapter[] = [
     description: 'Helm, Kustomize, GitOps, Service Mesh.',
     color: '#14B8A6',
     icon: 'Wrench',
-    conceptIds: [],
+    conceptIds: [
+      'helm',
+      'kustomize',
+      'gitops',
+      'service-mesh',
+      'knative',
+      'velero',
+      'cost-management',
+    ],
     scene: 'expansion-office',
   },
   {
@@ -247,7 +255,14 @@ export const chapters: Chapter[] = [
     description: 'Federation, Managed K8s, Edge, Dev Tools.',
     color: '#D946EF',
     icon: 'Globe2',
-    conceptIds: [],
+    conceptIds: [
+      'cluster-federation',
+      'multi-cluster-services',
+      'managed-kubernetes',
+      'hybrid-cloud',
+      'edge-computing',
+      'dev-tools',
+    ],
     scene: 'sister-cities',
   },
 ];

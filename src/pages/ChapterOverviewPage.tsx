@@ -12,6 +12,8 @@ const Ch8Overview = React.lazy(() => import('@/chapters/ch8-scaling'));
 const Ch9Overview = React.lazy(() => import('@/chapters/ch9-scheduling'));
 const Ch10Overview = React.lazy(() => import('@/chapters/ch10-observability'));
 const Ch11Overview = React.lazy(() => import('@/chapters/ch11-extensions'));
+const Ch12Overview = React.lazy(() => import('@/chapters/ch12-ecosystem'));
+const Ch13Overview = React.lazy(() => import('@/chapters/ch13-multicluster'));
 
 const overviewMap: Record<string, React.LazyExoticComponent<React.ComponentType>> = {
   '1': Ch1Overview,
@@ -25,6 +27,8 @@ const overviewMap: Record<string, React.LazyExoticComponent<React.ComponentType>
   '9': Ch9Overview,
   '10': Ch10Overview,
   '11': Ch11Overview,
+  '12': Ch12Overview,
+  '13': Ch13Overview,
 };
 
 function LazyFallback() {
